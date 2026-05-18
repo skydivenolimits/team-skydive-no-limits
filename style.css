@@ -79,11 +79,35 @@ nav a:hover {
   position: relative;
 }
 
-.hero video {
+.hero-video {
   position: absolute;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* DESKTOP DEFAULT */
+
+.desktop-video{
+  display:block;
+}
+
+.mobile-video{
+  display:none;
+}
+
+/* MOBILE VIDEO */
+
+@media(max-width:768px){
+
+  .desktop-video{
+    display:none;
+  }
+
+  .mobile-video{
+    display:block;
+  }
+
 }
 
 .hero::after {
