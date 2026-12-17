@@ -1796,3 +1796,38 @@ nav{
 }
 
 }
+
+
+/* CONTACT EXPERIENCE — scoped to the new dialog */
+html.snl-modal-open { overflow: hidden; }
+.snl-contact { position: fixed; inset: 0; margin: auto; width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; padding: 38px 32px 26px; border: 1px solid #444c58; border-radius: 22px; background: radial-gradient(ellipse at 100% 0%, #243445 0%, transparent 65%), #101114; color: #fff; box-shadow: 0 28px 100px #000b, 0 0 45px #e52b351a; }
+.snl-contact[open] { animation: snl-enter .28s cubic-bezier(.2,.8,.2,1) both; }
+.snl-contact::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(9px); }
+@keyframes snl-enter { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+.snl-close { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #ffffff12; color: white; font-size: 28px; cursor: pointer; }
+.snl-kicker { font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #ff6268; padding-right: 28px; margin-bottom: 22px; }
+.snl-contact h2 { font-size: clamp(32px, 7vw, 46px); line-height: .98; font-weight: 900; letter-spacing: -1.5px; margin-bottom: 14px; }
+.snl-contact p { color: #c1c6ce; font-size: 15px; line-height: 1.55; }
+.snl-options { display: grid; gap: 12px; margin: 26px 0; }
+.snl-option { display: flex; align-items: center; gap: 14px; padding: 17px 15px; border: 1px solid #59616c; border-radius: 12px; color: #fff; text-decoration: none; background: #ffffff08; transition: background .2s, transform .2s, border-color .2s; }
+.snl-option.snl-email { background: #bd202b; border-color: #e52b35; }
+.snl-option svg { width: 25px; height: 25px; flex: 0 0 25px; }
+.snl-option span { flex: 1; min-width: 0; }
+.snl-option strong, .snl-option small { display: block; }
+.snl-option strong { font-size: 16px; }
+.snl-option small { font-size: 12px; margin-top: 5px; color: #f0f0f0; overflow-wrap: anywhere; }
+.snl-option b { font-size: 22px; font-weight: 400; }
+.snl-option:hover { transform: translateY(-2px); background: #303b48; border-color: #ff6268; }
+.snl-option.snl-email:hover { background: #d72532; }
+.snl-contact :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.snl-footer { border-top: 1px solid #ffffff20; padding-top: 18px; text-align: center; color: #a4acb7; font-size: 10px; letter-spacing: 2px; }
+/* Founder photo: preserve the existing section layout */
+.mario-image-side img { object-position: 45% 28%; filter: brightness(.98) contrast(1.02); }
+.mario-image-overlay { background: linear-gradient(90deg, #000 0%, rgba(0,0,0,.18) 23%, transparent 65%), linear-gradient(0deg, #0009, transparent 30%); pointer-events: none; }
+@media (max-width:768px) {
+  .snl-contact { padding: 32px 20px 24px; }
+  .mario-image-side { height: auto; aspect-ratio: 1088 / 1372; }
+  .mario-image-side img { display: block; object-position: center; }
+  .mario-image-overlay { background: linear-gradient(0deg, #000 0%, transparent 24%); }
+}
+@media (prefers-reduced-motion: reduce) { .snl-contact[open] { animation: none; } .snl-option { transition: none; } }

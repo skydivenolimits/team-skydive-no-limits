@@ -183,7 +183,7 @@
     </div>
 
     <!-- BUTTON -->
-    <a href="#contatti" class="mario-btn">
+    <a href="mailto:skydivenolimits@gmail.com" class="mario-btn" data-contact="mario" aria-haspopup="dialog">
       Salta con Mario →
     </a>
 
@@ -192,7 +192,7 @@
   <!-- RIGHT IMAGE -->
   <div class="mario-image-side">
 
-    <img src="assets/images/mario-ocean.jpg">
+    <img src="assets/images/mario-founder.webp" alt="Mario No Limits in volo accanto all’aereo">
 
     <div class="mario-image-overlay"></div>
 
@@ -465,7 +465,7 @@
 
     </div>
 
-    <a href="mailto:skydivenolimits@gmail.com" class="dealer-btn">
+    <a href="mailto:skydivenolimits@gmail.com" class="dealer-btn" data-contact="gear" aria-haspopup="dialog">
       Contattaci
     </a>
 
@@ -476,7 +476,7 @@
 <!-- CTA -->
 <section class="join">
   <h2>Vuoi saltare con noi?</h2>
-  <a href="mailto:skydivenolimits@gmail.com">ENTRA NEL TEAM</a>
+  <a href="mailto:skydivenolimits@gmail.com" data-contact="team" aria-haspopup="dialog">ENTRA NEL TEAM</a>
 </section>
 
 <!-- CONTATTI -->
@@ -493,7 +493,9 @@
 
 <script>
 function toggleAudio() {
-  const video = document.getElementById("video");
+  const video = document.querySelector(matchMedia("(max-width: 768px)").matches ? ".mobile-video" : ".desktop-video");
+  if (!video) return;
+  document.querySelectorAll(".hero-video").forEach(v => { if (v !== video) v.muted = true; });
   const btn = document.getElementById("audioBtn");
 
   video.muted = !video.muted;
@@ -522,6 +524,62 @@ function openExp(id) {
     });
 }
 
+</script>
+
+
+<!-- CONTACT MODAL -->
+<dialog id="contact-dialog" class="snl-contact" aria-labelledby="snl-contact-title" aria-describedby="snl-contact-description">
+  <button type="button" class="snl-close" aria-label="Chiudi" autofocus>×</button>
+  <div class="snl-kicker">TEAM / SKYDIVE NO LIMITS</div>
+  <h2 id="snl-contact-title">READY TO JUMP?</h2>
+  <p id="snl-contact-description">Scegli come contattarci.</p>
+  <div class="snl-options">
+    <a class="snl-option snl-email" id="snl-email" href="mailto:skydivenolimits@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <span><strong>Scrivici via email</strong><small>skydivenolimits@gmail.com</small></span><b aria-hidden="true">↗</b>
+    </a>
+    <a class="snl-option" href="https://ig.me/m/skydivenolimits" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7"/></svg>
+      <span><strong>Direct Instagram</strong><small>@skydivenolimits</small></span><b aria-hidden="true">↗</b>
+    </a>
+  </div>
+  <div class="snl-footer">VIVI IL CIELO. SENZA LIMITI.</div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('contact-dialog');
+  const content = {
+    mario: ['READY TO JUMP?', 'Il tuo prossimo salto inizia qui. Contatta Mario.', 'Informazioni salti con Mario'],
+    gear: ['LET’S TALK GEAR.', 'Parliamo della tua prossima attrezzatura.', 'Informazioni attrezzature'],
+    team: ['JOIN THE TEAM.', 'Il cielo è ancora più bello quando lo condividi.', 'Entrare nel team']
+  };
+  let trigger;
+  document.querySelectorAll('[data-contact]').forEach(link => link.addEventListener('click', event => {
+    if (typeof dialog.showModal !== 'function') return;
+    event.preventDefault();
+    trigger = link;
+    const [title, description, subject] = content[link.dataset.contact];
+    document.getElementById('snl-contact-title').textContent = title;
+    document.getElementById('snl-contact-description').textContent = description;
+    document.getElementById('snl-email').href = 'mailto:skydivenolimits@gmail.com?subject=' + encodeURIComponent(subject);
+    dialog.showModal();
+    document.documentElement.classList.add('snl-modal-open');
+  }));
+  dialog.querySelector('.snl-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('snl-modal-open');
+    if (trigger) trigger.focus({preventScroll:true});
+  });
+  matchMedia('(max-width: 768px)').addEventListener('change', () => {
+    document.querySelectorAll('.hero-video').forEach(v => v.muted = true);
+    document.getElementById('audioBtn').textContent = '🔇';
+  });
+})();
 </script>
 
 </body>
